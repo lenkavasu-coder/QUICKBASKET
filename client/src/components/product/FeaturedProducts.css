@@ -1,0 +1,53 @@
+.featured-products-section {
+  max-width: 1280px;
+  margin: 3rem auto 4rem;
+  padding: 0 1.5rem;
+}
+
+.featured-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.75rem;
+}
+
+.featured-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-dark, #1f2937);
+  margin: 0 0 0.35rem 0;
+}
+
+.featured-subtitle {
+  font-size: 0.98rem;
+  color: var(--text-muted, #6b7280);
+  margin: 0;
+}
+
+/* Desktop: 4 columns */
+.featured-products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* Medium screens (Tablets / Small Laptops): 3 columns */
+@media (max-width: 1024px) {
+  .featured-products-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+/* Mobile screens: 2 columns */
+@media (max-width: 640px) {
+  .featured-products-section {
+    padding: 0 1rem;
+  }
+
+  .featured-products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+}

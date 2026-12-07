@@ -1,0 +1,152 @@
+/* Main Dashboard */
+.admin-dashboard {
+  width: 100%;
+}
+
+/* Dashboard Heading */
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.dashboard-heading h1 {
+  margin: 0;
+  color: #1f1f1f;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.dashboard-heading p {
+  margin: 8px 0 0;
+  color: #777;
+  font-size: 14px;
+}
+
+/* Statistics Grid */
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Individual Statistics Card */
+.dashboard-stat-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 135px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #eaeaea;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+/* Card Text */
+.stat-card-info p {
+  margin: 0 0 12px;
+  color: #777;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stat-card-info h2 {
+  margin: 0;
+  color: #1f1f1f;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+/* Card Icons */
+.stat-card-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+/* Individual Card Themes */
+.products-card .stat-card-icon {
+  background: #eaf6ec;
+  color: #0c831f;
+}
+
+.orders-card .stat-card-icon {
+  background: #fff4d6;
+  color: #d69a00;
+}
+
+.customers-card .stat-card-icon {
+  background: #e9f1ff;
+  color: #3974d8;
+}
+
+.delivered-card .stat-card-icon {
+  background: #e5f7f4;
+  color: #159b80;
+}
+
+.revenue-card .stat-card-icon {
+  background: #f2eaff;
+  color: #8955c7;
+}
+
+/* Loading Message */
+.dashboard-message {
+  padding: 40px;
+  text-align: center;
+  color: #666;
+  font-size: 15px;
+}
+
+/* Error Message */
+.dashboard-error {
+  padding: 18px;
+  background: #fff0ed;
+  border: 1px solid #ffd2ca;
+  border-radius: 10px;
+  color: #d94335;
+  font-size: 14px;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1000px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 550px) {
+  .dashboard-heading h1 {
+    font-size: 21px;
+  }
+
+  .dashboard-heading p {
+    font-size: 12px;
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .dashboard-stat-card {
+    min-height: 110px;
+    padding: 18px;
+  }
+
+  .stat-card-info h2 {
+    font-size: 23px;
+  }
+}
