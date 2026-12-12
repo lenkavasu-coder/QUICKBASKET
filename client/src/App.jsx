@@ -30,7 +30,15 @@ const ProtectedProfileRoute = ({ children }) => {
   }
   return children;
 };
+const HomeRoute = () => {
+  const { user, isLoggedIn } = useAuth();
 
+  if (isLoggedIn && user?.role === "admin") {
+    return <Navigate to="/admin" replace />;
+  }
+
+  return <Home />;
+};
 function App() {
   return (
     <AuthProvider>
@@ -41,7 +49,7 @@ function App() {
 
             <main>
               <Routes>
-                <Route path="/" element={<Home />} />
+                <Route path="/" element={<HomeRoute />} />
                 <Route path="/products" element={<Products />} />
                 <Route path="/products/:id" element={<ProductDetails />} />
                 <Route path="/cart" element={<Cart />} />
