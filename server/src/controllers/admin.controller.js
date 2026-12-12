@@ -45,6 +45,7 @@ const getDashboardStats = async (req, res) => {
         totalRevenue: totalRevenue[0]?.revenue || 0,
       },
     });
+
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -65,6 +66,7 @@ const getAllUsers = async (req, res) => {
       count: users.length,
       data: users,
     });
+
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -72,6 +74,7 @@ const getAllUsers = async (req, res) => {
     });
   }
 };
+
 // Get all products for admin (including unavailable products)
 const getAllAdminProducts = async (req, res) => {
   try {
@@ -84,6 +87,7 @@ const getAllAdminProducts = async (req, res) => {
       count: products.length,
       data: products,
     });
+
   } catch (error) {
     return res.status(500).json({
       success: false,
@@ -105,6 +109,7 @@ const getAllOrders = async (req, res) => {
       count: orders.length,
       data: orders,
     });
+
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -113,7 +118,6 @@ const getAllOrders = async (req, res) => {
   }
 };
 
-// 4. Update order status
 // 4. Update order status
 const updateOrderStatus = async (req, res) => {
   const session = await mongoose.startSession();
@@ -192,15 +196,25 @@ const updateOrderStatus = async (req, res) => {
           throw error;
         }
 
-        // Restore product stock
+        // Restore product stock and update availability
         for (const item of order.items) {
           await Product.updateOne(
             { _id: item.product },
-            {
-              $inc: {
-                stock: item.quantity,
+            [
+              {
+                $set: {
+                  stock: {
+                    $add: ["$stock", item.quantity],
+                  },
+                  isActive: {
+                    $gt: [
+                      { $add: ["$stock", item.quantity] },
+                      0,
+                    ],
+                  },
+                },
               },
-            },
+            ],
             { session }
           );
         }
@@ -215,6 +229,7 @@ const updateOrderStatus = async (req, res) => {
           error.status = 404;
           throw error;
         }
+
         console.log("ADMIN ORDER DEBUG:", {
           orderId: order._id,
           subtotal: order.subtotal,
@@ -245,7 +260,6 @@ const updateOrderStatus = async (req, res) => {
           throw error;
         }
 
-        // Update order status
         // Fix missing subtotal in older orders
         if (typeof order.subtotal !== "number") {
           const calculatedSubtotal = order.items.reduce(
@@ -259,14 +273,22 @@ const updateOrderStatus = async (req, res) => {
         }
 
         // Update order status
+        // Update order status
         order.orderStatus = orderStatus;
 
+        // Automatically mark COD payment as PAID upon delivery
+        if (
+          orderStatus === "DELIVERED" &&
+          order.paymentMethod === "COD"
+        ) {
+          order.paymentStatus = "PAID";
+        }
+
         await order.save({ session });
-      }
+              }
 
-      // Fetch updated order (for both branches)
+      // Fetch updated order
       updatedOrder = await Order.findById(id).session(session);
-
     });
 
     res.status(200).json({
@@ -290,6 +312,7 @@ const updateOrderStatus = async (req, res) => {
     await session.endSession();
   }
 };
+
 // 5. Activate or deactivate a customer account
 const updateUserStatus = async (req, res) => {
   try {
@@ -350,6 +373,7 @@ const updateUserStatus = async (req, res) => {
     });
   }
 };
+
 // Export all controller functions
 module.exports = {
   getDashboardStats,

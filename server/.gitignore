@@ -1,2 +1,24 @@
 node_modules/
 .env
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+
+# Vite cache and build files
+client/.vite/
+client/node_modules/.vite/
+client/dist/
+
+# Build files
+server/dist/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

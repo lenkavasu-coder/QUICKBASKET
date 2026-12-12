@@ -112,28 +112,28 @@ const placeOrder = async (req, res) => {
 
         // Atomically check and reduce stock
         const stockUpdate = await Product.updateOne(
-  {
-    _id: product._id,
-    isActive: true,
-    stock: { $gte: item.quantity },
-  },
-  [
-    {
-      $set: {
-        stock: {
-          $subtract: ["$stock", item.quantity],
-        },
-        isActive: {
-          $gt: [
-            { $subtract: ["$stock", item.quantity] },
-            0,
+          {
+            _id: product._id,
+            isActive: true,
+            stock: { $gte: item.quantity },
+          },
+          [
+            {
+              $set: {
+                stock: {
+                  $subtract: ["$stock", item.quantity],
+                },
+                isActive: {
+                  $gt: [
+                    { $subtract: ["$stock", item.quantity] },
+                    0,
+                  ],
+                },
+              },
+            },
           ],
-        },
-      },
-    },
-  ],
-  { session }
-);
+          { session }
+        );
 
         // Check whether stock was successfully reduced
         if (stockUpdate.modifiedCount === 0) {
@@ -201,6 +201,7 @@ const placeOrder = async (req, res) => {
       message: "Order placed successfully.",
       data: createdOrder,
     });
+
   } catch (error) {
     console.error("Place order error:", error);
 
@@ -209,6 +210,7 @@ const placeOrder = async (req, res) => {
       message:
         error.message || "Failed to place order.",
     });
+
   } finally {
     await session.endSession();
   }
@@ -228,6 +230,7 @@ const getMyOrders = async (req, res) => {
       count: orders.length,
       data: orders,
     });
+
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -267,6 +270,7 @@ const getOrderById = async (req, res) => {
       success: true,
       data: order,
     });
+
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -334,15 +338,25 @@ const cancelOrder = async (req, res) => {
         throw error;
       }
 
-      // Restore product stock
+      // Restore product stock and update availability
       for (const item of order.items) {
         await Product.updateOne(
           { _id: item.product },
-          {
-            $inc: {
-              stock: item.quantity,
+          [
+            {
+              $set: {
+                stock: {
+                  $add: ["$stock", item.quantity],
+                },
+                isActive: {
+                  $gt: [
+                    { $add: ["$stock", item.quantity] },
+                    0,
+                  ],
+                },
+              },
             },
-          },
+          ],
           { session }
         );
       }
@@ -354,9 +368,10 @@ const cancelOrder = async (req, res) => {
     res.status(200).json({
       success: true,
       message:
-        "Order cancelled successfully. Product stock restored.",
+        "Order cancelled successfully. Product stock restored and availability updated.",
       data: cancelledOrder,
     });
+
   } catch (error) {
     console.error("Cancel order error:", error);
 
@@ -365,6 +380,7 @@ const cancelOrder = async (req, res) => {
       message:
         error.message || "Failed to cancel order.",
     });
+
   } finally {
     await session.endSession();
   }
