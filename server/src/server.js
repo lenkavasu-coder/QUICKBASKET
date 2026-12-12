@@ -1,5 +1,5 @@
 require("dotenv").config();
-
+console.log("Node.js version:", process.version);
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
