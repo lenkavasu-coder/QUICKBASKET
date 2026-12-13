@@ -5,13 +5,38 @@ const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
 const createProduct = async (req, res) => {
   try {
-    const product = await Product.create(req.body);
+    // Accept only approved product fields
+    const {
+      name,
+      description,
+      category,
+      image,
+      quantity,
+      sellingPrice,
+      originalPrice,
+      discount,
+      stock,
+    } = req.body || {};
+
+    // Create product using only approved fields
+    const product = await Product.create({
+      name,
+      description,
+      category,
+      image,
+      quantity,
+      sellingPrice,
+      originalPrice,
+      discount,
+      stock,
+    });
 
     return res.status(201).json({
       success: true,
       message: "Product created successfully",
       data: product,
     });
+
   } catch (error) {
     if (error.name === "ValidationError") {
       return res.status(400).json({
@@ -20,10 +45,11 @@ const createProduct = async (req, res) => {
       });
     }
 
+    console.error("Product creation error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Failed to create product",
-      error: error.message,
     });
   }
 };
@@ -106,7 +132,24 @@ const updateProduct = async (req, res) => {
     }
 
     // Update product fields
-    Object.assign(product, req.body);
+    // Allow only approved fields to be updated
+      const allowedFields = [
+        "name",
+        "description",
+        "category",
+        "image",
+        "quantity",
+        "sellingPrice",
+        "originalPrice",
+        "discount",
+        "stock",
+      ];
+
+      allowedFields.forEach((field) => {
+        if (Object.prototype.hasOwnProperty.call(req.body || {}, field)) {
+          product[field] = req.body[field];
+        }
+      });
 
     // Automatically manage availability based on stock
     if (Number(product.stock) <= 0) {
@@ -154,7 +197,11 @@ const deleteProduct = async (req, res) => {
       });
     }
 
-    const deletedProduct = await Product.findByIdAndDelete(id);
+    const deletedProduct = await Product.findByIdAndUpdate(
+        id,
+        { isActive: false },
+        { new: true }
+      );
 
     if (!deletedProduct) {
       return res.status(404).json({

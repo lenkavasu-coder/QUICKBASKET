@@ -16,6 +16,14 @@ const signup = async (req, res) => {
       });
     }
 
+    // Validate password length
+      if (password.length < 8) {
+        return res.status(400).json({
+          success: false,
+          message: "Password must be at least 8 characters long.",
+        });
+      }
+
     // 3. Validate phone number
     if (!/^[6-9]\d{9}$/.test(phone.trim())) {
       return res.status(400).json({
