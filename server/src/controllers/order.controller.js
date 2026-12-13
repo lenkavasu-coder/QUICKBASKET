@@ -132,7 +132,10 @@ const placeOrder = async (req, res) => {
               },
             },
           ],
-          { session }
+          {
+            session,
+            updatePipeline: true
+          }
         );
 
         // Check whether stock was successfully reduced
@@ -357,7 +360,10 @@ const cancelOrder = async (req, res) => {
               },
             },
           ],
-          { session }
+          {
+            session,
+            updatePipeline: true
+          }
         );
       }
 
