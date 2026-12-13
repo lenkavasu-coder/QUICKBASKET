@@ -131,37 +131,65 @@ const updateProduct = async (req, res) => {
       });
     }
 
-    // Update product fields
-    // Allow only approved fields to be updated
-      const allowedFields = [
-        "name",
-        "description",
-        "category",
-        "image",
-        "quantity",
-        "sellingPrice",
-        "originalPrice",
-        "discount",
-        "stock",
-      ];
+    // Only allow approved fields to be updated
+    const allowedFields = [
+      "name",
+      "description",
+      "category",
+      "image",
+      "quantity",
+      "sellingPrice",
+      "originalPrice",
+      "discount",
+      "stock",
+      "isActive",
+    ];
 
-      allowedFields.forEach((field) => {
-        if (Object.prototype.hasOwnProperty.call(req.body || {}, field)) {
-          product[field] = req.body[field];
-        }
+    // Update approved fields
+    allowedFields.forEach((field) => {
+      if (
+        Object.prototype.hasOwnProperty.call(
+          req.body || {},
+          field
+        )
+      ) {
+        product[field] = req.body[field];
+      }
+    });
+
+    // Validate availability value
+    if (
+      req.body.isActive !== undefined &&
+      typeof req.body.isActive !== "boolean"
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "isActive must be a boolean value",
       });
+    }
 
-    // Automatically manage availability based on stock
+    // Automatically mark products unavailable when stock is zero
     if (Number(product.stock) <= 0) {
       product.isActive = false;
-    } else if (
+    } 
+    // Respect the admin's explicit availability choice
+    else if (
+      Object.prototype.hasOwnProperty.call(
+        req.body || {},
+        "isActive"
+      )
+    ) {
+      product.isActive = req.body.isActive;
+    }
+    // If stock is increased, make the product available
+    else if (
       req.body.stock !== undefined &&
       Number(req.body.stock) > 0
     ) {
       product.isActive = true;
     }
 
-    // Save updated product
+    // Save changes in MongoDB
     await product.save();
 
     return res.status(200).json({
@@ -178,10 +206,11 @@ const updateProduct = async (req, res) => {
       });
     }
 
+    console.error("Product update error:", error);
+
     return res.status(500).json({
       success: false,
       message: "Failed to update product",
-      error: error.message,
     });
   }
 };
