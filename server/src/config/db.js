@@ -4,7 +4,9 @@ const connectDB = async () => {
   try {
     console.log("MONGO_URI loaded:", Boolean(process.env.MONGO_URI));
 
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(process.env.MONGO_URI, {
+      family: 4,
+    });
 
     console.log("MongoDB connected successfully");
   } catch (error) {

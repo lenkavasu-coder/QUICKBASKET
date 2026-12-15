@@ -237,14 +237,205 @@
   margin-bottom: 0;
 }
 
+/* Tablet Responsiveness */
 @media (max-width: 860px) {
   .order-details-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .order-meta-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-side-stack {
+    gap: 1rem;
   }
 }
 
+/* Mobile Responsiveness */
 @media (max-width: 640px) {
+  .order-success-page {
+    min-height: calc(100svh - 70px);
+    padding: 1rem 0.85rem 2rem;
+  }
+
+  .order-success-container {
+    width: 100%;
+  }
+
+  .order-hero-card,
+  .order-panel,
+  .order-fallback-card {
+    padding: 1rem;
+    border-radius: 12px;
+  }
+
+  .order-hero-card,
+  .order-fallback-card {
+    margin-bottom: 1rem;
+  }
+
+  .order-success-icon-wrap,
+  .order-fallback-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .order-hero-card h1,
+  .order-fallback-card h1 {
+    font-size: 1.4rem;
+    line-height: 1.35;
+  }
+
+  .order-hero-subtitle,
+  .order-fallback-card p {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  /* Order information */
   .order-meta-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+
+  .order-meta-chip {
+    padding: 0.75rem;
+    min-width: 0;
+  }
+
+  .order-meta-chip strong {
+    display: block;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  /* Navigation buttons */
+  .order-success-actions {
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+
+  .qb-btn-primary,
+  .qb-btn-secondary {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.75rem 1rem;
+    box-sizing: border-box;
+    font-size: 0.88rem;
+  }
+
+  /* Order details */
+  .order-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .order-side-stack {
+    gap: 1rem;
+  }
+
+  .order-panel-header {
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .order-panel-header h2 {
+    font-size: 1rem;
+  }
+
+  /* Ordered products */
+  .order-items-list {
+    gap: 0.7rem;
+  }
+
+  .order-item-row {
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .order-item-main {
+    min-width: 0;
+  }
+
+  .order-item-name {
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  .order-item-sub {
+    font-size: 0.77rem;
+  }
+
+  .order-item-price {
+    font-size: 0.88rem;
+    flex-shrink: 0;
+  }
+
+  /* Delivery address */
+  .address-name {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .address-line,
+  .address-note {
+    font-size: 0.83rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  /* Payment and bill summary */
+  .bill-row {
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+  }
+
+  .bill-row > :last-child {
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .bill-total {
+    font-size: 1rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .order-success-page {
+    padding: 0.8rem 0.7rem 1.5rem;
+  }
+
+  .order-hero-card,
+  .order-panel,
+  .order-fallback-card {
+    padding: 0.85rem;
+  }
+
+  .order-hero-card h1,
+  .order-fallback-card h1 {
+    font-size: 1.25rem;
+  }
+
+  .order-meta-chip {
+    padding: 0.65rem;
+  }
+
+  .order-panel-header h2 {
+    font-size: 0.94rem;
+  }
+
+  .order-item-name {
+    font-size: 0.84rem;
+  }
+
+  .bill-row {
+    font-size: 0.8rem;
   }
 }

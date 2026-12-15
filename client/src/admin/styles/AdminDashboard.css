@@ -120,33 +120,111 @@
 }
 
 /* Tablet Responsive */
+/* Tablet Responsive */
 @media (max-width: 1000px) {
   .dashboard-stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .dashboard-stat-card {
+    min-width: 0;
+    padding: 20px;
   }
 }
 
 /* Mobile Responsive */
 @media (max-width: 550px) {
+  .admin-dashboard {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-heading {
+    margin-bottom: 20px;
+  }
+
   .dashboard-heading h1 {
     font-size: 21px;
+    line-height: 1.35;
   }
 
   .dashboard-heading p {
     font-size: 12px;
+    line-height: 1.5;
   }
 
   .dashboard-stats-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
   }
 
   .dashboard-stat-card {
-    min-height: 110px;
-    padding: 18px;
+    min-height: 105px;
+    padding: 17px;
+    border-radius: 12px;
+    box-sizing: border-box;
+  }
+
+  .stat-card-info {
+    min-width: 0;
+  }
+
+  .stat-card-info p {
+    font-size: 12px;
+    margin-bottom: 9px;
   }
 
   .stat-card-info h2 {
     font-size: 23px;
+    overflow-wrap: anywhere;
+  }
+
+  .stat-card-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+  }
+
+  .stat-card-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dashboard-message {
+    padding: 25px 12px;
+    font-size: 13px;
+  }
+
+  .dashboard-error {
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .dashboard-heading h1 {
+    font-size: 19px;
+  }
+
+  .dashboard-stats-grid {
+    gap: 11px;
+  }
+
+  .dashboard-stat-card {
+    min-height: 95px;
+    padding: 14px;
+  }
+
+  .stat-card-info h2 {
+    font-size: 21px;
+  }
+
+  .stat-card-icon {
+    width: 40px;
+    height: 40px;
   }
 }

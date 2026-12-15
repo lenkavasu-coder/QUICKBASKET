@@ -133,15 +133,27 @@ const ProductDetails = () => {
     }
   };
 
-  const handleAddToCart = () => {
-    addToCart(product, quantity);
 
-    const totalForItem = displayPrice * quantity;
+    const handleAddToCart = async () => {
+      try {
+        setConfirmationMsg("");
 
-    setConfirmationMsg(
-      `Added ${quantity} × ${name} (${packSize}) — ₹${totalForItem} to your cart!`
-    );
-  };
+        await addToCart(product, quantity);
+
+        const totalForItem = displayPrice * quantity;
+
+        setConfirmationMsg(
+          `Added ${quantity} × ${name} (${packSize}) — ₹${totalForItem} to your cart!`
+        );
+      } catch (error) {
+        console.error("Add to cart error:", error);
+
+        setConfirmationMsg(
+          error.message || "Unable to add product to cart. Please try again."
+        );
+      }
+    };
+
 
   return (
     <div className="product-details-page">

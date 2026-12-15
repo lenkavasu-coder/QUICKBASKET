@@ -67,6 +67,7 @@
   align-items: center;
   justify-content: center;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
 }
 
 .category-img {
@@ -89,6 +90,7 @@
   font-weight: 600;
   color: #1f2937;
   margin-bottom: 0.2rem;
+  overflow-wrap: anywhere;
 }
 
 .category-count {
@@ -102,8 +104,102 @@
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
     gap: 1.75rem;
   }
+
   .category-img-container {
     width: 110px;
     height: 110px;
+  }
+}
+
+/* Mobile: Approximately one screen for categories */
+@media (max-width: 767px) {
+  .category-section {
+  box-sizing: border-box;
+  min-height: auto;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 1rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+  .category-header {
+    margin-bottom: 1rem;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .section-title {
+    font-size: 1.4rem;
+  }
+
+  .view-all-link {
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .category-card {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0.65rem 0.3rem;
+    border-radius: 12px;
+  }
+
+  .category-img-container {
+    width: clamp(48px, 16vw, 75px);
+    height: clamp(48px, 16vw, 75px);
+    margin-bottom: 0.45rem;
+  }
+
+  .category-name {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .category-count {
+    font-size: 0.65rem;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 380px) {
+  .category-section {
+    padding: 0.8rem 0.65rem;
+  }
+
+  .category-header {
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-size: 1.2rem;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .category-card {
+    padding: 0.55rem 0.2rem;
+  }
+
+  .category-img-container {
+    width: 52px;
+    height: 52px;
+  }
+
+  .category-name {
+    font-size: 0.72rem;
+  }
+
+  .category-count {
+    font-size: 0.6rem;
   }
 }

@@ -236,8 +236,117 @@
   text-decoration: underline;
 }
 
-@media (max-width: 480px) {
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .signup-page {
+    min-height: calc(100svh - 70px);
+    padding: 1.25rem 1rem 2rem;
+    box-sizing: border-box;
+  }
+
+  .signup-container {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .signup-back-btn {
+    min-height: 40px;
+    margin-bottom: 1rem;
+    font-size: 0.84rem;
+  }
+
   .signup-card {
     padding: 1.5rem 1.15rem;
+    border-radius: 14px;
+    box-sizing: border-box;
+  }
+
+  .signup-header {
+    margin-bottom: 1.2rem;
+  }
+
+  .signup-logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .signup-brand-name {
+    font-size: 1.25rem;
+  }
+
+  .signup-title {
+    font-size: 1.45rem;
+    line-height: 1.35;
+  }
+
+  .signup-subtitle {
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .signup-alert-error {
+    padding: 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .signup-form {
+    gap: 0.85rem;
+  }
+
+  .signup-label {
+    font-size: 0.82rem;
+  }
+
+  .signup-input {
+    min-height: 46px;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+
+  .signup-toggle-btn {
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .signup-submit-btn {
+    min-height: 47px;
+    font-size: 0.94rem;
+  }
+
+  .signup-switch-text {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .signup-page {
+    padding: 0.9rem 0.75rem 1.5rem;
+  }
+
+  .signup-card {
+    padding: 1.25rem 0.9rem;
+  }
+
+  .signup-title {
+    font-size: 1.3rem;
+  }
+
+  .signup-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .signup-brand-name {
+    font-size: 1.15rem;
+  }
+
+  .signup-input {
+    padding-left: 2.35rem;
+    padding-right: 0.7rem;
+  }
+
+  .signup-input-wrapper.has-toggle .signup-input {
+    padding-right: 2.5rem;
   }
 }
