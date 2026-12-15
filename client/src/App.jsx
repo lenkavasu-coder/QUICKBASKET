@@ -1,5 +1,11 @@
 import React from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext.jsx";
 import { CartProvider } from "./context/CartContext.jsx";
 import { OrderProvider } from "./context/OrderContext.jsx";
@@ -39,13 +45,24 @@ const HomeRoute = () => {
 
   return <Home />;
 };
+// Display the customer Navbar only on shopping pages
+const ConditionalNavbar = () => {
+  const { pathname } = useLocation();
+
+  const hideNavbar =
+    pathname === "/login" ||
+    pathname === "/signup" ||
+    pathname.startsWith("/admin");
+
+  return hideNavbar ? null : <Navbar />;
+};
 function App() {
   return (
     <AuthProvider>
       <CartProvider>
         <OrderProvider>
           <BrowserRouter>
-            <Navbar />
+            <ConditionalNavbar />
 
             <main>
               <Routes>
